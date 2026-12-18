@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+[[ $# == 2 ]] || exit 2
+login=$1; group=$2
+[[ $login =~ ^[a-z][a-z0-9_-]{2,30}$ ]] || exit 2
+[[ $group == opspanel-users ]] || exit 2
+getent group "$group" >/dev/null || exit 3
+! getent passwd "$login" >/dev/null || exit 4
+IFS= read -r -s password || exit 5
+[[ ${#password} -ge 12 && ${#password} -le 256 ]] || exit 5
+/usr/sbin/useradd -m -s /bin/bash -g "$group" "$login"
+if ! printf '%s:%s\n' "$login" "$password" | /usr/sbin/chpasswd; then /usr/sbin/userdel -r "$login"; exit 6; fi
+uid=$(id -u "$login")
+[[ $uid -ge 1000 ]] || { /usr/sbin/userdel -r "$login"; exit 7; }

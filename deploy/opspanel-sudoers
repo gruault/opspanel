@@ -1,0 +1,1 @@
+www-data ALL=(root) NOPASSWD: /usr/local/libexec/opspanel/create-user, /usr/local/libexec/opspanel/reset-password

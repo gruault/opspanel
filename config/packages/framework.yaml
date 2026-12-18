@@ -1,0 +1,6 @@
+framework:
+  secret: '%env(APP_SECRET)%'
+  session:
+    cookie_secure: auto
+    cookie_httponly: true
+    cookie_samesite: strict
