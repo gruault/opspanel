@@ -3,8 +3,6 @@
 **Interface web d'administration locale d'un serveur Linux**  
 Projet pédagogique **BTS SIO, option SLAM**, dans le contexte fictif d'EXPERTY.
 
-> **État du projet : prototype partiel.** Le socle décrit ici n'implémente pas encore l'ensemble du cahier des charges. Il doit être testé sur une machine virtuelle isolée, et non déployé en production.
-
 ## Sommaire
 
 - [Présentation](#présentation)
